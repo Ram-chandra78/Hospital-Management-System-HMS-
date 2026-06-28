@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard{% endblock %}
+{% block content %}
+<h1>👤 {{ user.get_full_name }}'s Dashboard</h1>
+
+{% if not user.google_access_token %}
+<div class="alert alert-error">
+    ⚠️ Connect <a href="{% url 'accounts:google_connect' %}">Google Calendar</a> to see your appointments there.
+</div>
+{% endif %}
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2>My Bookings</h2>
+        <a href="{% url 'appointments:list_doctors' %}" class="btn btn-primary">Book New Appointment</a>
+    </div>
+
+    {% if bookings %}
+    <table>
+        <thead>
+            <tr><th>Doctor</th><th>Date</th><th>Time</th><th>Status</th></tr>
+        </thead>
+        <tbody>
+        {% for booking in bookings %}
+        <tr>
+            <td>Dr. {{ booking.slot.doctor.get_full_name }}</td>
+            <td>{{ booking.slot.date }}</td>
+            <td>{{ booking.slot.start_time }} – {{ booking.slot.end_time }}</td>
+            <td><span class="badge badge-available">{{ booking.status }}</span></td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666;">No bookings yet. <a href="{% url 'appointments:list_doctors' %}">Book an appointment.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

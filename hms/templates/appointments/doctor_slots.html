@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+{% block title %}Slots for Dr. {{ doctor.get_full_name }}{% endblock %}
+{% block content %}
+<h1>📅 Available Slots — Dr. {{ doctor.get_full_name }}</h1>
+{% if doctor.doctor_profile %}
+<p style="color:#666;margin-bottom:1.5rem;">{{ doctor.doctor_profile.specialization }}</p>
+{% endif %}
+
+{% if slots %}
+<div class="card">
+<table>
+    <thead>
+        <tr><th>Date</th><th>Start</th><th>End</th><th>Action</th></tr>
+    </thead>
+    <tbody>
+    {% for slot in slots %}
+    <tr>
+        <td>{{ slot.date }}</td>
+        <td>{{ slot.start_time }}</td>
+        <td>{{ slot.end_time }}</td>
+        <td>
+            <a href="{% url 'appointments:book_slot' slot.id %}" class="btn btn-success">Book</a>
+        </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+</table>
+</div>
+{% else %}
+<div class="card">
+    <p>No available slots for this doctor.</p>
+    <a href="{% url 'appointments:list_doctors' %}" class="btn btn-primary" style="margin-top:1rem;">Back to Doctors</a>
+</div>
+{% endif %}
+{% endblock %}

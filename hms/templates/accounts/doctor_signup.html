@@ -1,0 +1,77 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Doctor Signup{% endblock %}
+
+{% block extra_head %}
+<link rel="stylesheet" href="{% static 'css/doctor_signup.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<div class="medi-login-wrapper">
+
+    <div class="medi-login-card">
+
+        <!-- Left Side -->
+        <div class="medi-login-left">
+
+            <h2>Doctor Signup</h2>
+
+            <p class="subtitle">
+                Healthcare Management System
+            </p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                {% for field in form %}
+
+                <div class="input-group">
+
+                    {{ field }}
+
+                </div>
+
+                {% if field.errors %}
+                <small class="error">
+                    {{ field.errors.0 }}
+                </small>
+                {% endif %}
+
+                {% endfor %}
+
+                <button type="submit" class="login-btn">
+                    Sign Up
+                </button>
+
+            </form>
+
+            <div class="divider">
+                Or sign up with
+            </div>
+
+            <a href="#" class="forgot">
+                Already have an account?
+            </a>
+
+        </div>
+
+        <!-- Right Side -->
+
+        <div class="medi-login-right">
+
+            <div class="image-card">
+
+                <img src="{% static 'images/dlogin.png' %}" alt="Doctor">
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

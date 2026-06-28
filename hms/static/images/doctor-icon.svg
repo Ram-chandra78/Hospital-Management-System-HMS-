@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Doctor avatar -->
+  <circle cx="50" cy="50" r="50" fill="#e3f2fd"/>
+  
+  <!-- Head -->
+  <circle cx="50" cy="32" r="16" fill="#1a73e8"/>
+  
+  <!-- Body/coat -->
+  <path d="M 20 95 Q 20 65 50 65 Q 80 65 80 95 Z" fill="#1a73e8"/>
+  
+  <!-- White coat -->
+  <path d="M 35 68 L 35 90 L 50 85 L 65 90 L 65 68 Q 50 72 35 68 Z" fill="white"/>
+  
+  <!-- Stethoscope -->
+  <circle cx="50" cy="80" r="5" fill="none" stroke="#1a73e8" stroke-width="2"/>
+  <path d="M 45 80 Q 42 72 46 70" fill="none" stroke="#1a73e8" stroke-width="2"/>
+  <path d="M 55 80 Q 58 72 54 70" fill="none" stroke="#1a73e8" stroke-width="2"/>
+</svg>

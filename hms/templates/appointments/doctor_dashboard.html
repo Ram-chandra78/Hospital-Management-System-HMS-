@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard{% endblock %}
+{% block content %}
+<h1>👨‍⚕️ Dr. {{ user.get_full_name }}'s Dashboard</h1>
+
+{% if not user.google_access_token %}
+<div class="alert alert-error">
+    ⚠️ Google Calendar not connected. 
+    <a href="{% url 'accounts:google_connect' %}">Connect now</a> to create calendar events on booking.
+</div>
+{% endif %}
+
+<div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+        <h2>Your Availability Slots</h2>
+        <a href="{% url 'appointments:add_slot' %}" class="btn btn-primary">+ Add Slot</a>
+    </div>
+
+    {% if slots %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>Start Time</th>
+                <th>End Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for slot in slots %}
+        <tr>
+            <td>{{ slot.date }}</td>
+            <td>{{ slot.start_time }}</td>
+            <td>{{ slot.end_time }}</td>
+            <td>
+                {% if slot.is_booked %}
+                    <span class="badge badge-booked">Booked</span>
+                    <small>by {{ slot.booking.patient.get_full_name }}</small>
+                {% else %}
+                    <span class="badge badge-available">Available</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if not slot.is_booked %}
+                <form method="post" action="{% url 'appointments:delete_slot' slot.id %}" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger"
+                        onclick="return confirm('Delete this slot?')">Delete</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p style="color:#666;">No upcoming slots. <a href="{% url 'appointments:add_slot' %}">Add your first slot.</a></p>
+    {% endif %}
+</div>
+{% endblock %}

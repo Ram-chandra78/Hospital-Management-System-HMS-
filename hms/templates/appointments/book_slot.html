@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Confirm Booking{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px;margin:0 auto;">
+    <h1>✅ Confirm Appointment</h1>
+    <div style="background:#f5f5f5;padding:1rem;border-radius:8px;margin-bottom:1.5rem;">
+        <p><strong>Doctor:</strong> Dr. {{ slot.doctor.get_full_name }}</p>
+        <p><strong>Date:</strong> {{ slot.date }}</p>
+        <p><strong>Time:</strong> {{ slot.start_time }} – {{ slot.end_time }}</p>
+    </div>
+    <form method="post">
+        {% csrf_token %}
+        <div class="form-group">
+            <label>Notes (optional)</label>
+            <textarea name="notes" rows="3" placeholder="Reason for visit..."></textarea>
+        </div>
+        <button type="submit" class="btn btn-success">Confirm Booking</button>
+        <a href="{% url 'appointments:list_doctors' %}" class="btn" style="background:#eee;margin-left:0.5rem;">Cancel</a>
+    </form>
+</div>
+{% endblock %}

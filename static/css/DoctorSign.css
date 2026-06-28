@@ -1,0 +1,233 @@
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(135deg,#0b3c5d,#1f6fb2);
+}
+
+/* Wrapper */
+
+.medi-login-wrapper{
+
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px;
+}
+
+/* Card */
+
+.medi-login-card{
+
+    width:950px;
+    background:#fff;
+    border-radius:25px;
+    display:flex;
+    overflow:hidden;
+    box-shadow:0 30px 60px rgba(0,0,0,.25);
+}
+
+/* Left */
+
+.medi-login-left{
+
+    width:50%;
+    padding:45px;
+}
+
+.logobox{
+
+    display:flex;
+    justify-content:center;
+}
+
+.medi-logo{
+
+    width:150px;
+    margin-bottom:20px;
+}
+
+.medi-login-left h2{
+
+    color:#0b3c5d;
+    margin-bottom:5px;
+    align-items:center;
+}
+.medi-login-right {
+    padding: 0;
+}
+
+.subtitle{
+
+    color:#777;
+    margin-bottom:30px;
+    align-items:center;
+}
+
+/* Inputs */
+
+.input-group{
+
+    background:#f5f8fb;
+    border-radius:12px;
+    margin-bottom:18px;
+    padding:12px 15px;
+}
+
+.input-group input{
+
+    width:100%;
+    border:none;
+    outline:none;
+    background:none;
+    font-size:15px;
+}
+
+/* Django form styling */
+
+.input-group input,
+.input-group select,
+.input-group textarea{
+
+    width:100%;
+    border:none;
+    background:none;
+    outline:none;
+    font-size:15px;
+}
+
+/* Login Button */
+
+.login-btn{
+
+    width:100%;
+    border:none;
+    background:#1f6fb2;
+    color:#fff;
+    padding:14px;
+    border-radius:10px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.login-btn:hover{
+
+    background:#0b3c5d;
+}
+
+/* Divider */
+
+.divider{
+
+    text-align:center;
+    margin:25px 0;
+    color:#888;
+    position:relative;
+}
+
+.divider:before{
+
+    content:"";
+    position:absolute;
+    left:0;
+    top:50%;
+    width:35%;
+    height:1px;
+    background:#ddd;
+}
+
+.divider:after{
+
+    content:"";
+    position:absolute;
+    right:0;
+    top:50%;
+    width:35%;
+    height:1px;
+    background:#ddd;
+}
+
+/* Social */
+
+.social-btn{
+
+    width:100%;
+    padding:12px;
+    border:1px solid #ddd;
+    background:#fff;
+    border-radius:10px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+    cursor:pointer;
+}
+
+.social-btn img{
+
+    width:22px;
+}
+
+.forgot{
+
+    display:block;
+    text-align:center;
+    margin-top:20px;
+    color:#1f6fb2;
+    text-decoration:none;
+}
+
+/* Right */
+
+.medi-login-right{
+
+    width:50%;
+    background:linear-gradient(135deg,#1f6fb2,#4aa3df);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.image-card{
+
+    width:80%;
+}
+
+.image-card img{
+
+    width:100%;
+}
+
+/* Errors */
+
+.error{
+
+    color:red;
+    display:block;
+    margin-top:-10px;
+    margin-bottom:10px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+.medi-login-card{
+
+    flex-direction:column;
+    width:100%;
+}
+
+.medi-login-left{
+
+    width:100%;
+}
+
+.medi-login-right{
+
+    display:none;
+}
+
+}

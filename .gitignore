@@ -1,0 +1,46 @@
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+*.log
+*.pot
+*.py[cod]
+*.so
+*.dylib
+*.egg-info/
+*.egg
+*.env
+.env
+.DS_Store
+.vscode/
+.idea/
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+package-lock.json
+yarn.lock
+.pnpm-debug.log
+coverage/
+build/
+dist/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+
+# Django
+*.sqlite3
+media/
+staticfiles/
+
+# Python virtual environment
+.Python
+
+# JetBrains
+*.iml
+*.ipr
+*.iws
+``

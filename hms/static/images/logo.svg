@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <!-- Background circle -->
+  <circle cx="100" cy="100" r="100" fill="#1a73e8"/>
+  
+  <!-- Hospital cross -->
+  <rect x="75" y="45" width="50" height="110" rx="8" fill="white"/>
+  <rect x="45" y="75" width="110" height="50" rx="8" fill="white"/>
+  
+  <!-- Center dot -->
+  <circle cx="100" cy="100" r="18" fill="#1a73e8"/>
+</svg>

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Patient Sign Up{% endblock %}
+{% block content %}
+<div class="card" style="max-width:500px;margin:2rem auto;">
+    <h1>🧑‍⚕️ Patient Sign Up</h1>
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+            {% if field.errors %}
+                <span style="color:red;font-size:0.85rem;">{{ field.errors.0 }}</span>
+            {% endif %}
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-success">Create Patient Account</button>
+    </form>
+    <p style="margin-top:1rem;">Already registered? <a href="{% url 'accounts:login' %}">Login</a></p>
+</div>
+{% endblock %}

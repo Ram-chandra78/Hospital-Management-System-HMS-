@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block title %}Find a Doctor{% endblock %}
+{% block content %}
+<h1>🔍 Find a Doctor</h1>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;">
+{% for doctor in doctors %}
+<div class="card">
+    <h2>Dr. {{ doctor.get_full_name }}</h2>
+    {% if doctor.doctor_profile %}
+    <p style="color:#666;margin-bottom:1rem;">{{ doctor.doctor_profile.specialization }}</p>
+    {% endif %}
+    <a href="{% url 'appointments:doctor_slots' doctor.id %}" class="btn btn-primary">View Available Slots</a>
+</div>
+{% empty %}
+<p>No doctors registered yet.</p>
+{% endfor %}
+</div>
+{% endblock %}

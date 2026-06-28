@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Patient avatar -->
+  <circle cx="50" cy="50" r="50" fill="#e8f5e9"/>
+  
+  <!-- Head -->
+  <circle cx="50" cy="32" r="16" fill="#43a047"/>
+  
+  <!-- Body -->
+  <path d="M 20 95 Q 20 65 50 65 Q 80 65 80 95 Z" fill="#43a047"/>
+  
+  <!-- Shirt -->
+  <path d="M 33 68 L 33 92 L 67 92 L 67 68 Q 50 74 33 68 Z" fill="#81c784"/>
+</svg>
